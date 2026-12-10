@@ -3,7 +3,6 @@ import { Locator, Page, expect } from "@playwright/test";
 export class SortPage {
   readonly page: Page;
   readonly sortDropdown: Locator;
-//   readonly sortValue: Locator;
   readonly productPrices: Locator;
 
   constructor(page: Page) {
@@ -39,26 +38,4 @@ export class SortPage {
   }
 }
 
-// import {Locator, expect, Page } from "@playwright/test";
-// export class sortPage {
-//   readonly page: Page;
-//   readonly sortDropdown: Locator;
-//   readonly productPrices: Locator;
 
-//   constructor(page: Page) {
-//     this.page = page;
-//     this.sortDropdown = page.getByRole("combobox", { name: "sort" });
-//     this.productPrices = page.locator('[data-test="sort"]');
-//   }
-
-//   async goto() {
-//     await this.page.goto("https://practicesoftwaretesting.com/");
-//   }
-//   async sortBy(option: string) {
-//     await this.sortDropdown.selectOption({ label: option });
-//   }
-//   async prices(): Promise<number[]> {
-//     const price = await this.productPrices.allTextContents();
-//     const price.map((text))=> Number(Text.replace(/[^0-9.]/g,))
-//   }
-// }
