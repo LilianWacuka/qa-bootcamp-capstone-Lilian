@@ -32,23 +32,24 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | TC-01 | Search ignores upper and lower case | 1. Send GET /products/search?q=HAMMER. 2. Send GET /products/search?q=hammer. | Both return 200 and the same list of products | API Documentation: search is on the `name` column. The API documentation accepts any case | API | Yes: repeatable, high risk |
 | TC-02 | Search matches a partial name | Search for "hamm" | Products with "hammer" in the name are returned | API documentation shows partial match is supported  | API | Yes |
-| TC-03 | No-match search shows a message | 1. Visit the store URL: https://practicesoftwaretesting.com/ 2. The search button is visible, fill in bosch drill. | A "There are no products found." message is shown, not a blank page | Live test shows "There are no products found." | UI | Yes|
-| TC-04 | No-match search returns an empty result | Send GET /products/search?q="woodenstick" | 200 with an empty list, no error | API Documentation returns an empty list| API | Yes |
-| TC-05 | Price sort low to high | 1. Sort button is visible. 2. Sort by price, low to high. | The cheapest product is first | Requirement: shoppers can sort from cheapest to highest | UI | Yes: core feature |
-| TC-07 | Price sort high to low | 1. Sort button is visible. 2. Sort by price, high to low. | The most expensive product is first| Requirement: shoppers can sort from highest to cheapest | UI | Yes |
-| TC-08 | Sort stays on the next page | 1. Search a term with several pages. 2. Sort price low to high. 3. Go to page 2. | Page 2 continues the same order, and its first price is not lower than the last price on page 1 | Requirement: sort applies to all results | UI | Yes |
-| TC-9 | Search, filter, and sort work together | 1. Search "hammer". 2. Apply a filter. 3. Sort by price. | All three stay applied and the list is correct | Requirement: combined use (rule to confirm) | UI | Later: manual first, I will automate once the features are stable |
-| TC-10 | Out-of-stock products are handled | Search a product that is out of stock | It is hidden, or shown with the quantity control disabled | Assumption pending product owner decision | UI | No, not yet: no confirmed expected result |
+| TC-03 | Price sort low to high | 1. Sort button is visible. 2. Sort by price, low to high. | The cheapest product is first | Requirement: shoppers can sort from cheapest to highest | UI | Yes: core feature |
+| TC-04 | Price sort high to low | 1. Sort button is visible. 2. Sort by price, high to low. | The most expensive product is first| Requirement: shoppers can sort from highest to cheapest | UI | Yes |
+| TC-05 | No-match search shows a message | 1. Visit the store URL: https://practicesoftwaretesting.com/ 2. The search button is visible, fill in bosch drill. | A "There are no products found." message is shown, not a blank page | Live test shows "There are no products found." | UI | Yes|
+| TC-06 | No-match search returns an empty result | Send GET /products/search?q="woodenstick" | 200 with an empty list, no error | API Documentation returns an empty list| API | Yes |
+| TC-07 | Sort stays on the next page | 1. Search a term with several pages. 2. Sort price low to high. 3. Go to page 2. | Page 2 continues the same order, and its first price is not lower than the last price on page 1 | Requirement: sort applies to all results | UI | Yes |
+| TC-08 | Search, filter, and sort work together | 1. Search "hammer". 2. Apply a filter. 3. Sort by price. | All three stay applied and the list is correct | Requirement: combined use (rule to confirm) | UI | Later: manual first, I will automate once the features are stable |
+| TC-09 | Out-of-stock products are handled | Search a product that is out of stock | It is hidden, or shown with the quantity control disabled | Assumption pending product owner decision | UI | No, not yet: no confirmed expected result |
 
 ## Test Data And Enviroment
 1. TC-01 Search ignores upper case and lowercase. Products named "Hammer", "hammer", "HAMMER" variants (or one product searched in 3 cases) API endpoint: https://api.practicesoftwaretesting.com, Chrome/Playwright test setup
 2. TC-02 | Search matches a partial name. Test data: "hamm" seeded data. Enviroment: API endpoint: https://api.practicesoftwaretesting.com, Chrome/Playwright test setup
-3. TC-03 | No-match search shows a message. test data, will check the catalogue to verify no product named Bosch drill. I will use Practice Software Testing website, Chrome browser.
-4. No-match search returns an empty result. test data woodenstick. Enviroment: API endpoint: https://api.practicesoftwaretesting.com, Chrome/Playwright test setup.
-5. TC-05 and TC-06. Test data will use seeded data. Enviroment: Practice Software Testing website, Chrome browser
-6. TC-08 I will uses seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser
-7. TC-09- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser
-8. TC-10- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser(It's an assumption).
+3.  TC-03 and TC-04. Test data will use seeded data. Enviroment: Practice Software Testing website, Chrome browser
+3. TC-05 | No-match search shows a message. test data, will check the catalogue to verify no product named Bosch drill. I will use Practice Software Testing website, Chrome browser.
+4. TC-06. No-match search returns an empty result. test data woodenstick. Enviroment: API endpoint: https://api.practicesoftwaretesting.com, Chrome/Playwright test setup.
+5.
+6. TC-07 I will uses seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser
+7. TC-08- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser
+8. TC-09- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser(It's an assumption).
 
 ## Negative, Positive And Boundry:
 1. TC-01 positive: The search results shows the product no matter the case used. Negative: Misspelt word `hammr` returns no results
@@ -60,13 +61,13 @@
 | --- | --- | --- | --- |
 | TC-01 | `HAMMER` and `hammer` return the same list of hammer products | `hammr` returns no hammer products. A missing field on API `q` returns a 4xx error, not a 500 | Mixed case HaMmEr. One letter h. Spaces before or after the word (hammer). A very long q (300+ characters) causes no crash.
 | TC-02 | `hamm` returns products with "hammer" in the name | `zzhamm` returns an empty list | `h` (shortest term)`ha``hammer` (full word) |
-| TC-03 | `bosch drill` shows "There are no products found." | `hammer` must not show the no-products message | Empty search box.Special characters `@#$%`.Very long text |
-| TC-04 | `q=woodenstick` returns 200 with an empty list | No `q` returns a 4xx error | `q=` (empty value) |
-| TC-05 | Sort from low-high: cheapest first. | The list is not in descending order`9.99` is not sorted after `100.00` (text sorting)
-| TC-06 | Sort form high-low: most expensive first| The list is not in ascending order`100.00` is not sorted after `9.99` 
-| TC-08 | Sort low to high, go to page 2: the order continues from page 1 | `page=999`, `page=0`, `page=-1` rests the sorting |
-| TC-9 | Search `hammer`, apply a filter, sort by price: all three stay applied | A filter that matches no hammers shows the no-products message, and sorting causes no error | A filter that leaves exactly 1 product.Price range where min equals max.Price range where min is higher than max |
-| TC-10 | An out-of-stock product is hidden or has its quantity control disabled | An in-stock product is not marked out of stock and can still be ordered | Stock of 1 vs 0.A product that reaches 0 after an order |
+| TC-03 | Sort from low-high: cheapest first. | The list is not in descending order`9.99` is not sorted after `100.00` (text sorting)
+| TC-04 | Sort form high-low: most expensive first| The list is not in ascending order`100.00` is not sorted after `9.99`
+| TC-05 | `bosch drill` shows "There are no products found." | `hammer` must not show the no-products message | Empty search box.Special characters `@#$%`.Very long text |
+| TC-06 | `q=woodenstick` returns 200 with an empty list | No `q` returns a 4xx error | `q=` (empty value) | 
+| TC-07 | Sort low to high, go to page 2: the order continues from page 1 | `page=999`, `page=0`, `page=-1` rests the sorting |
+| TC-08 | Search `hammer`, apply a filter, sort by price: all three stay applied | A filter that matches no hammers shows the no-products message, and sorting causes no error | A filter that leaves exactly 1 product.Price range where min equals max.Price range where min is higher than max |
+| TC-09 | An out-of-stock product is hidden or has its quantity control disabled | An in-stock product is not marked out of stock and can still be ordered | Stock of 1 vs 0.A product that reaches 0 after an order |
 
 
 # Release Criteria – Product Search and Sorting
