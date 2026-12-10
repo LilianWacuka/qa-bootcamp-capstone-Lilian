@@ -92,3 +92,9 @@
 - Combined search, filtering and sorting may have minor issues.
 - Out-of-stock handling has an unresolved requirement.
 - Remaining risks are documented and accepted by the responsible stakeholders.
+
+## Test Run By Hand
+1. TC-05 No match search shows a message: test data: zhammer 
+ output shows 0 products found for 'zhammer'
+ ## Screenshot
+ ![Playwrightsearchresult](/docs/UI%20results.png)
