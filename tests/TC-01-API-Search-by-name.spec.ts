@@ -12,7 +12,6 @@ async function searchNames(request: APIRequestContext, term: string) {
   return body.data.map((product: { name: string }) => product.name).sort();
 }
 
-// Picks a real product name from the catalogue (index 0 = first product)
 async function getProductName(request: APIRequestContext, index: number) {
   const response = await request.get(`${API}/products`);
   expect(response.status()).toBe(200);
@@ -21,7 +20,6 @@ async function getProductName(request: APIRequestContext, index: number) {
   return body.data[index].name as string;
 }
 
-// Runs the same test for the 1st, 2nd and 3rd product
 for (const index of [0, 1, 2]) {
   test(`search is not case sensitive (product #${index + 1})`, async ({
     request,
