@@ -1,13 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, APIRequestContext } from "@playwright/test";
 
 const API = "https://api.practicesoftwaretesting.com";
 
-type RequestLike = {
-  get(url: string, options?: { params?: Record<string, string> },): 
-   Promise<{ status(): number; json(): Promise<any> }>;
-};
-
-async function searchNames(request: RequestLike, term: string) {
+async function searchNames(request: APIRequestContext, term: string) {
   const response = await request.get(`${API}/products/search`, {
     params: { q: term },
   });
@@ -17,14 +12,28 @@ async function searchNames(request: RequestLike, term: string) {
   return body.data.map((product: { name: string }) => product.name).sort();
 }
 
-test("is not case sensitive", async ({ request }) => {
-  const lower = await searchNames(request, "pliers");
+// Picks a real product name from the catalogue (index 0 = first product)
+async function getProductName(request: APIRequestContext, index: number) {
+  const response = await request.get(`${API}/products`);
+  expect(response.status()).toBe(200);
 
-  expect(lower.length).toBeGreaterThan(0);
-  expect(await searchNames(request, "PLIERS")).toEqual(lower);
-  expect(await searchNames(request, "PlIeRs")).toEqual(lower);
-});
+  const body = await response.json();
+  return body.data[index].name as string;
+}
 
+// Runs the same test for the 1st, 2nd and 3rd product
+for (const index of [0, 1, 2]) {
+  test(`search is not case sensitive (product #${index + 1})`, async ({
+    request,
+  }) => {
+    const name = await getProductName(request, index);
+    const original = await searchNames(request, name);
+
+    expect(original).toContain(name);
+    expect(await searchNames(request, name.toUpperCase())).toEqual(original);
+    expect(await searchNames(request, name.toLowerCase())).toEqual(original);
+  });
+}
 test("every result name contains the search term", async ({ request }) => {
   const names = await searchNames(request, "PLIERS");
 
@@ -32,3 +41,5 @@ test("every result name contains the search term", async ({ request }) => {
     expect(name.toLowerCase()).toContain("pliers");
   }
 });
+
+
