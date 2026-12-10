@@ -13,7 +13,7 @@
 ## Assumptions
 1. If the shopper searches the name by term, should the page results only show the products available or even out-of-stock products?
 2. The Products with codes and no names, how will the shopper knows if it's the correct product?
-3. Does all the three features work together, search, filter by category and sort by price?
+3. Does all the three features work together, search, filter by category and sort by price? Answered by the product owner.
 
 ## Ranked risks
 
@@ -34,8 +34,8 @@
 | TC-02 | Search matches a partial name | Search for "hamm" | Products with "hammer" in the name are returned | API documentation shows partial match is supported  | API | Yes |
 | TC-03 | Price sort low to high | 1. Sort button is visible. 2. Sort by price, low to high. | The cheapest product is first | Requirement: shoppers can sort from cheapest to highest | UI | Yes: core feature |
 | TC-04 | Price sort high to low | 1. Sort button is visible. 2. Sort by price, high to low. | The most expensive product is first| Requirement: shoppers can sort from highest to cheapest | UI | Yes |
-| TC-05 | No-match search shows a message | 1. Visit the store URL: https://practicesoftwaretesting.com/ 2. The search button is visible, fill in bosch drill. | A "There are no products found." message is shown, not a blank page | Live test shows "There are no products found." | UI | Yes|
-| TC-06 | No-match search returns an empty result | Send GET /products/search?q="woodenstick" | 200 with an empty list, no error | API Documentation returns an empty list| API | Yes |
+| TC-05 | No-match search shows a message | 1. Visit the store URL: https://practicesoftwaretesting.com/ 2. The search button is visible, fill in bosch drill. | A "There are no products found." message is shown, not a blank page | Live test shows "There are no products found." (Product Owner to confirm)| UI | Yes|
+| TC-06 | No-match search returns an empty result | Send GET /products/search?q="woodenstick" | 200 with an empty list, no error | API Documentation returns an empty list (Product owner to confirm still)| API | Yes |
 | TC-07 | Sort stays on the next page | 1. Search a term with several pages. 2. Sort price low to high. 3. Go to page 2. | Page 2 continues the same order, and its first price is not lower than the last price on page 1 | Requirement: sort applies to all results | UI | Yes |
 | TC-08 | Search, filter, and sort work together | 1. Search "hammer". 2. Apply a filter. 3. Sort by price. | All three stay applied and the list is correct | Requirement: combined use (rule to confirm) | UI | Later: manual first, I will automate once the features are stable |
 | TC-09 | Out-of-stock products are handled | Search a product that is out of stock | It is hidden, or shown with the quantity control disabled | Assumption pending product owner decision | UI | No, not yet: no confirmed expected result |
