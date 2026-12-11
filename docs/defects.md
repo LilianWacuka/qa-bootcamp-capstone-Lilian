@@ -1,6 +1,6 @@
 ## Defect: Hammer shows different results
 - **Where:** `GET /products/search`
-  The defect was found on the endpoint to search the product hammer. It returns 7 results while on the UI it returns 6. 
+  The defect was found on the endpoint to search the product hammer. It returns 6 results while on the UI it returns 7. 
 
   - **Enviroment:** 
   - Browser: Chrome 
@@ -15,7 +15,7 @@
   5. Count the products listed. There are 7.
 
 - **Expected:** what should happen source: UI Results- The live site shows 7 results for hammer
-- **Actual:** The API returns 6 products. `[Claw Hammer with Shock Reduction Grip]` appears in the UI but not in the API     response.
+- **Actual:** The API returns 6 products. `[Claw Hammer with Shock Reduction Grip]` appears in the UI but not in the API response.
 - **Evidence:** 
 1. Here is the API response url: `https://api.practicesoftwaretesting.com/products/search?q=hammer&page=1`
 2. UI Scrrenshot: ![Playwrightsearchresult](/docs/hammer%20ui.png)
