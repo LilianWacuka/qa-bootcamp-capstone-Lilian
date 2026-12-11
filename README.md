@@ -1,13 +1,4 @@
-# QA Bootcamp Week 2 Starter
-
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
-
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
-
-There are no tests in this repo. You will write them during the week.
+# QA Bootcamp Starter
 
 ## Prerequisites
 
@@ -46,7 +37,7 @@ Run these steps in order from a terminal.
    cp .env.example .env
    ```
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`).
 
 5. Check that your setup works:
 
@@ -64,8 +55,22 @@ Run these steps in order from a terminal.
 |------------|----------------|
 | `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
 | `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+| `Page/TC-03-sort-by-price.ts` | It's a page object model, that has methods and locators used to create a test that checks the sort by price.|
+| `tests/smoke.spec.ts` | It checks the live site ToolShop loads correctly. |
+| `tests/TC-01-API-Search-by-name.spec.ts` | It's an API test that checks the search name is not case sensitive and every result name contains the search term |
+| `tests/TC-03-sort-by-price.spec.ts` | It's an UI test that checks the first products returns the cheapest one. |
+| `tests/TC-0-sort-byprice.spec.ts` | It's an UI test that checks the first product returns the expensive product. |
+| `tests/TC-06-no-match-empty-list.spec.ts` | It's an API test that checks a no match search returns an empty list without errors. That is 200 response code. |
 
-## Scripts
+## How to run in 3 steps.
+1. `npm install` - it installs the dependency.
+2. `npx playwright install chromium`
+3. `npx test` it runs the playwright tests in `test/`
+
+
+## What suite does not cover
+1. TC-08 Search `hammer`, apply a filter, sort by price: all three stay applied 
+2. TC-09 -An out-of-stock product is hidden or has its quantity control disabled 
 
 - `npm run check`: checks your `.env` and that you can reach the Toolshop API.
 - `npm test`: runs the Playwright tests in `tests/`.
