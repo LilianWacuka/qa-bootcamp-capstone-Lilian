@@ -38,7 +38,6 @@ test("every result name contains the search term", async ({ request }) => {
 
   for (const name of names) {
     expect(name.toLowerCase()).toContain("pliers");
-    console.log("searchNames");
   }
 });
 
