@@ -30,6 +30,7 @@ for (const index of [0, 1, 2]) {
     expect(original).toContain(name);
     expect(await searchNames(request, name.toUpperCase())).toEqual(original);
     expect(await searchNames(request, name.toLowerCase())).toEqual(original);
+    console.log("Product names:", original);
   });
 }
 test("every result name contains the search term", async ({ request }) => {
@@ -37,6 +38,7 @@ test("every result name contains the search term", async ({ request }) => {
 
   for (const name of names) {
     expect(name.toLowerCase()).toContain("pliers");
+    console.log("searchNames");
   }
 });
 

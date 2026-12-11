@@ -7,7 +7,7 @@
 ## Exclusions:
 
 1. Sorting resets when the shopper changes a filter- it can only be tested once search, price sort, and the filter each work on their own. If the sort is already broken, a reset failure can't be told apart from the original bug, so the result tells you nothing.
-2. The sort, filter, and search don't work together (for example, the filter is dropped when sorting). Its pass-or-fail outcome depends on three features being stable, so running it first would produce failures whose cause can't be traced.
+2. The items with codes name appear to have the same image. This can be confirmed by the product owner, to know their intentions
 3. The searched products include out-of-stock products. The product owner does not specify whether these products should appear.
 
 ## Assumptions
@@ -50,9 +50,6 @@
 7. TC-08- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser
 8. TC-09- I will use seeded data. Enviroment: Test,Practice Software Testing website, Chrome browser(It's an assumption).
 
-## Negative, Positive And Boundry:
-1. TC-01 positive: The search results shows the product no matter the case used. Negative: Misspelt word `hammr` returns no results
-
 
 ## Test data
 
@@ -75,22 +72,16 @@
 - All critical search and sorting tests pass.
 - Search works regardless of letter case.
 - Partial search and no-result handling work correctly.
-- Price sorting works in both directions.
+- Price sorting works in both order low-high and high-low.
 - Pagination maintains the correct sorting order.
-- No critical or high-severity defects remain.
 
 ### HOLD
-- Critical search or sorting functionality is broken.
-- Search returns incorrect products.
-- Pagination displays products in an incorrect order.
-- Critical defects remain unresolved.
+- Nothing to hold
 
 ### SHIP WITH KNOWN RISKS
-- Core search and sorting functionality works.
-- Minor defects remain but do not prevent normal shopping.
-- Combined search, filtering and sorting may have minor issues.
+- API results for hammer returns 6 while on UI returns 7,
 - Out-of-stock handling has an unresolved requirement.
-- Remaining risks are documented and accepted by the responsible stakeholders.
+- Procuct name with codes and numbers display the same image,and are out of stock. Product owner is yet to confirm.
 
 ## Test Run By Hand
 1. TC-07 Sort remains the same on all pages: test data: sort price 9Low-High
