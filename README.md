@@ -65,7 +65,7 @@ Run these steps in order from a terminal.
 ## How to run in 3 steps.
 1. `npm install` - it installs the dependency.
 2. `npx playwright install chromium`
-3. `npx test` it runs the playwright tests in `test/`
+3. `npx playwright test` it runs the playwright tests in `test/`
 
 
 ## What suite does not cover
