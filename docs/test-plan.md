@@ -30,7 +30,7 @@
 
 | ID | Scenario | Steps | Expected result | Source of expected result | UI / API | Automate? | Execution status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TC-01 | Search ignores upper and lower case | 1. Send GET /products/search?q=HAMMER. 2. Send GET /products/search?q=hammer. | Both return 200 and the same list of products | API Documentation: search is on the `name` column. The API documentation accepts any case | API | Yes: repeatable, high risk | Automated |
+| TC-01 | Search ignores upper and lower case. | 1. Send GET /products/search?q=HAMMER. 2. Send GET /products/search?q=hammer. | Both return 200 and the same list of products | API Documentation: search is on the `name` column. The API documentation accepts any case | API | Yes: repeatable, high risk | Automated |
 | TC-02 | Search matches a partial name | Search for "hamm" | Products with "hammer" in the name are returned | API documentation shows partial match is supported. ![Playwrightsearchresults](/docs/TC-02%20results.png)  | API | Yes | By hand |
 | TC-03 | Price sort low to high | 1. Sort button is visible. 2. Sort by price, low to high. | The cheapest product is first | Requirement: shoppers can sort from cheapest to highest | UI | Yes: core feature | Automated |
 | TC-04 | Price sort high to low | 1. Sort button is visible. 2. Sort by price, high to low. | The most expensive product is first| Requirement: shoppers can sort from highest to cheapest | UI | Yes | Automated |

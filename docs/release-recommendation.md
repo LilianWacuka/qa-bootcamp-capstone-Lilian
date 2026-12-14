@@ -1,8 +1,6 @@
 ## Recommendation
-
-**Ship with known risks:  the hammer
-    ismatch investigated before or soon after release.
-    Ship search and price sorting, with**
+**Ship with known risks: release search and price sorting, with the hammer
+mismatch investigated before or soon after release.**
 
 ### Evidence
 1. Search ignores letter case (TC-01) `pass` and handles no-match on the API (TC-06).
